@@ -373,7 +373,7 @@ footer{background:#0e2117;padding:72px 52px 40px}
 <!-- TRUST -->
 <div class="trust">
   <div class="trust-w">
-    <div class="titem"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#9dc4ad" stroke-width="1"><path d="M10 1L2 5V11C2 15 5.5 18.5 10 20C14.5 18.5 18 15 18 11V5L10 1Z"/><path d="M6 10L9 13L14 8"/></svg><div><div class="titem-n">30-day returns</div><div class="titem-d">14-day right of withdrawal on sealed items</div></div></div>
+    <div class="titem"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#9dc4ad" stroke-width="1"><path d="M10 1L2 5V11C2 15 5.5 18.5 10 20C14.5 18.5 18 15 18 11V5L10 1Z"/><path d="M6 10L9 13L14 8"/></svg><div><div class="titem-n">14-day returns</div><div class="titem-d">14-day right of withdrawal on sealed items</div></div></div>
     <div class="titem"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#9dc4ad" stroke-width="1"><rect x="2" y="7" width="16" height="11" rx="1"/><path d="M6 7V5C6 3.3 7.8 2 10 2C12.2 2 14 3.3 14 5V7"/><circle cx="10" cy="12" r="2"/></svg><div><div class="titem-n">Secure checkout</div><div class="titem-d">SSL encrypted payment</div></div></div>
     <div class="titem"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#9dc4ad" stroke-width="1"><circle cx="10" cy="10" r="8"/><path d="M10 6V10L13 12"/></svg><div><div class="titem-n">2–3 day EU delivery</div><div class="titem-d">Shipped from Tallinn, Estonia</div></div></div>
     <div class="titem"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#9dc4ad" stroke-width="1"><path d="M10 1C10 1 2 6 2 12C2 16 5.5 19 10 20C14.5 19 18 16 18 12C18 6 10 1 10 1Z"/><line x1="10" y1="20" x2="10" y2="9"/></svg><div><div class="titem-n">BPOM certified</div><div class="titem-d">Certified by Indonesia's national food &amp; drug authority</div></div></div>
@@ -412,11 +412,11 @@ footer{background:#0e2117;padding:72px 52px 40px}
         <li><a href="#" onclick="goCat('Haircare','Haircare');return false">Haircare</a></li>
       </ul></div>
       <div class="ft-col"><h4>Information</h4><ul>
-        <li><a href="#" onclick="document.getElementById('intro').scrollIntoView({behavior:'smooth'});return false">About KOHA</a></li>
-        <li><a href="#" onclick="document.querySelector('.trust').scrollIntoView({behavior:'smooth'});return false">Ingredients</a></li>
-        <li><a href="#" onclick="document.querySelector('.trust').scrollIntoView({behavior:'smooth'});return false">Shipping</a></li>
+        <li><a href="#" onclick="openPage('about');return false">About KOHA</a></li>
+        <li><a href="#" onclick="openPage('ingredients');return false">Ingredients</a></li>
+        <li><a href="#" onclick="openPage('shipping');return false">Shipping</a></li>
         <li><a href="#" onclick="document.querySelector('.trust').scrollIntoView({behavior:'smooth'});return false">Returns</a></li>
-        <li><a href="#" onclick="document.querySelector('.nl-wrap').scrollIntoView({behavior:'smooth'});return false">FAQ</a></li>
+        <li><a href="#" onclick="openPage('faq');return false">FAQ</a></li>
       </ul></div>
       <div class="ft-col"><h4>Contact</h4><ul>
         <li><a href="mailto:hello@kohacare.com">hello&#64;kohacare.com</a></li>
@@ -497,6 +497,27 @@ footer{background:#0e2117;padding:72px 52px 40px}
     <p style="font-size:11px;color:var(--ink3);margin-top:14px;opacity:.55">A confirmation will be sent to your email.</p>
   </div>
 </div>
+
+<div id="pageBg" style="display:none;position:fixed;inset:0;z-index:700;background:rgba(8,16,11,.75);backdrop-filter:blur(5px);overflow-y:auto;padding:40px 20px" onclick="if(event.target===this)closePage()">
+  <div style="background:var(--c);max-width:740px;margin:0 auto;padding:60px 64px 72px;position:relative">
+    <button onclick="closePage()" style="position:absolute;top:20px;right:20px;width:36px;height:36px;border:1px solid var(--ln2);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink);cursor:pointer;background:none;font-family:inherit">&#10005;</button>
+    <div id="pageContent"></div>
+  </div>
+</div>
+<style>
+.pg-lbl{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--g3);margin-bottom:14px}
+.pg-h{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,40px);font-weight:300;color:var(--g);line-height:1.1;margin-bottom:26px}
+.pg-p{font-size:14px;font-weight:300;color:var(--ink2);line-height:1.9;margin-bottom:14px}
+.pg-h2{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;color:var(--g);margin:32px 0 10px;padding-top:28px;border-top:1px solid var(--ln)}
+.pg-h2:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.pg-row{display:flex;gap:12px;margin-bottom:10px;align-items:flex-start}
+.pg-dot{width:5px;height:5px;border-radius:50%;background:var(--g3);flex-shrink:0;margin-top:9px}
+.pg-li{font-size:14px;font-weight:300;color:var(--ink2);line-height:1.7}
+.pg-ing-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--ln);margin:20px 0}
+.pg-ing{background:var(--c);padding:20px;border:none}
+.pg-ing-n{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--g);margin-bottom:5px}
+.pg-ing-d{font-size:12px;color:var(--ink3);line-height:1.6}
+</style>
 
 <script>
 const P=[{"slug": "alma-exfoliating-hand-wash", "brand_name": "ALMA", "product_line": "Exfoliating Hand Wash", "cat": "Handwash", "size": "500ml", "short": "ALMA Exfoliating Hand Wash is a deeply cleansing hand wash containing finely-milled rice for gentle exfoliation to scrub\u2026", "desc": "A cleansing hand wash with built-in exfoliation. Finely milled rice removes surface impurities and dead skin with each wash, without the harshness of synthetic scrubbing agents. Sea Kelp extract and Aloe Vera keep the skin barrier intact through repeated daily use. Scented with bergamot, sage and eucalyptus oils.", "aroma": "Bergamot \u00b7 Eucalyptus \u00b7 Sage \u00b7 Geranium", "aroma_notes": "Fresh herbal open of bergamot, eucalyptus and sage. Settles into soft floral geranium.", "keys": ["Finely milled rice \u2014 physical exfoliation that won't damage skin", "Sea Kelp extract \u2014 mineral support for the skin barrier", "Aloe Vera \u2014 hydration retention after washing"], "ingr": "", "img": "images/alma-exfoliating-hand-wash.jpg", "variants": [{"size": "500ml", "price": 22.0}], "from_price": 22.0, "badge": ""}, {"slug": "koha-exfoliating-hand-wash", "brand_name": "KOHA", "product_line": "Exfoliating Hand Wash", "cat": "Handwash", "size": "500ml", "short": "KOHA Exfoliating Hand Wash is a deeply cleansing hand wash containing finely milled rice for gentle exfoliation to scrub\u2026", "desc": "A daily hand wash that cleans and exfoliates in one step. Rice particles lift impurities gently, while Sea Kelp and Aloe Vera maintain moisture balance through repeated washing. The earthy, warm character of cedarwood, patchouli and mandarin makes it the one you actually want to reach for.", "aroma": "Cedarwood \u00b7 Aniseed \u00b7 Patchouli \u00b7 Mandarin", "aroma_notes": "Earthy cedarwood and warm musk on open. Softens to sweet aniseed and mandarin.", "keys": ["Finely milled rice \u2014 surface exfoliation without abrasion", "Sea Kelp extract \u2014 mineral skin support", "Aloe Vera \u2014 moisture retention under frequent use"], "ingr": "", "img": "images/koha-exfoliating-hand-wash.jpg", "variants": [{"size": "500ml", "price": 22.0}], "from_price": 22.0, "badge": "Popular"}, {"slug": "balsa-body-wash", "brand_name": "BALSA", "product_line": "Cleansing Body Wash", "cat": "Bodywash", "size": "300ml", "short": "BALSA Body Wash is a deeply cleansing body wash with a calming and effective formulation of brown algae (Giant Sea Kelp)\u2026", "desc": "A grounding, skin-kind body wash for daily use. Sea Kelp extract and Aloe Vera provide the active foundation, while patchouli, cedarwood and geranium essential oils give it a warm, woody character that lasts on the skin. Lathers softly, rinses completely clean.", "aroma": "Eucalyptus \u00b7 Elemi \u00b7 Patchouli \u00b7 Cedarwood", "aroma_notes": "Eucalyptus and elemi at the top. Deepens to earthy patchouli and cedarwood.", "keys": ["Sea Kelp extract \u2014 mineral nourishment with each wash", "Aloe Vera \u2014 skin barrier support", "Essential oils \u2014 patchouli, cedarwood, geranium"], "ingr": "", "img": "images/balsa-body-wash.jpg", "variants": [{"size": "300ml", "price": 28.0}], "from_price": 28.0, "badge": ""}, {"slug": "aspen-body-wash", "brand_name": "ASPEN", "product_line": "Cleansing Body Wash", "cat": "Bodywash", "size": "300ml", "short": "ASPEN Body Wash is a deeply cleansing body wash with a calming and effective formulation of Giant Sea Kelp Extract. This\u2026", "desc": "A low-foam body wash with a crisp, invigorating character. Peppermint and spearmint oils deliver a genuine cooling sensation, while Sea Kelp and Aloe Vera protect the skin through the cleansing process. A good choice for morning use or post-exercise.", "aroma": "Peppermint \u00b7 Clary Sage \u00b7 Spearmint", "aroma_notes": "Sharp, clean peppermint with spearmint. Herbal clary sage underneath.", "keys": ["Peppermint oil \u2014 cooling, invigorating effect on skin", "Sea Kelp extract \u2014 mineral skin support", "Clary Sage \u2014 balancing and clarifying properties"], "ingr": "", "img": "images/aspen-body-wash.jpg", "variants": [{"size": "300ml", "price": 28.0}], "from_price": 28.0, "badge": ""}, {"slug": "yarra-aha-firming-body-wash", "brand_name": "YARRA", "product_line": "AHA Firming Body Wash", "cat": "Bodywash", "size": "300ml", "short": "YARRA Body Wash with AHA is a deeply cleansing body wash, with a calming and effective formulation of brown algae (Giant\u2026", "desc": "A sulphate-free body wash that does more than cleanse. A blend of fruit-derived AHA acids \u2014 citric, lactic, malic, glycolic \u2014 alongside salicylic acid gently resurfaces the skin over time. Good for keratosis pilaris, uneven texture, or skin that tends toward dullness. Sea Kelp completes the formula.", "aroma": "Peppermint \u00b7 Rosemary \u00b7 Ginger \u00b7 Citrus", "aroma_notes": "Peppermint and rosemary on open. Warm ginger and light citrus on dry-down.", "keys": ["Fruit-derived AHA acids \u2014 gentle chemical resurfacing for smoother skin", "Salicylic acid \u2014 pore clarity and texture improvement", "Sulphate-free base \u2014 suitable for dry and sensitive skin"], "ingr": "", "img": "images/yarra-aha-firming-body-wash.jpg", "variants": [{"size": "300ml", "price": 35.0}], "from_price": 35.0, "badge": "Best Seller"}, {"slug": "marou-aha-firming-body-wash", "brand_name": "MAROU", "product_line": "AHA Firming Body Wash", "cat": "Bodywash", "size": "300ml", "short": "MAROU Body Wash with AHA is a deeply cleansing body wash, with a calming and effective formulation of brown algae (Giant\u2026", "desc": "The same AHA and salicylic acid formula as YARRA, in a warmer woody character. Sulphate-free and built around fruit-derived acids, it resurfaces and clears skin texture with daily use. Cedarwood, aniseed and patchouli make it the evening-use choice of the two.", "aroma": "Cedarwood \u00b7 Aniseed \u00b7 Citrus \u00b7 Patchouli", "aroma_notes": "Warm cedarwood and earthy aniseed. Soft citrus and patchouli base.", "keys": ["Fruit-derived AHA acids \u2014 surface cell renewal", "Salicylic acid \u2014 texture improvement over time", "Sulphate-free \u2014 gentle enough for sensitive skin"], "ingr": "", "img": "images/marou-aha-firming-body-wash.jpg", "variants": [{"size": "300ml", "price": 35.0}], "from_price": 35.0, "badge": ""}, {"slug": "byron-body-scrub-but-better", "brand_name": "BYRON", "product_line": "Exfoliating Body Scrub", "cat": "Body Scrub", "size": "250g", "short": "A gentle, yet effective dual action exfoliator for all skin types using finely milled rice. The skin-softening formula c\u2026", "desc": "A body scrub that works on two levels. Finely milled rice provides physical exfoliation while fruit-derived AHA acids \u2014 citric, lactic, glycolic, salicylic among others \u2014 chemically resurface below the surface. Shea Butter cushions the process. A sensible choice for keratosis pilaris, rough elbows, or anyone wanting genuinely smoother skin.", "aroma": "Citronella \u00b7 Ginger \u00b7 Geranium", "aroma_notes": "Warm citrus peel and ginger. Grounding cedarwood and geranium underneath.", "keys": ["Finely milled rice \u2014 physical exfoliation layer", "AHA + salicylic acid blend \u2014 chemical resurfacing layer", "Shea Butter \u2014 locks moisture in after exfoliation"], "ingr": "", "img": "images/byron-body-scrub-but-better.jpg", "variants": [{"size": "250g", "price": 35.0}], "from_price": 35.0, "badge": "Popular"}, {"slug": "ulu-body-scrub-but-better", "brand_name": "ULU", "product_line": "Charcoal Body Scrub", "cat": "Body Scrub", "size": "250g", "short": "A detoxifying activated charcoal combined with finely milled rice as a body exfoliator for all skin types. The skin-soft\u2026", "desc": "A detox-focused body scrub that combines two exfoliation methods. Activated charcoal draws out surface impurities and excess sebum, while finely milled rice provides physical polishing. Niacinamide supports an even, clear complexion over time. A practical choice for body acne-prone skin or areas that tend to congest.", "aroma": "Cubeba \u00b7 Lemongrass \u00b7 Citronella", "aroma_notes": "Lemongrass and cubeba with a warm citronella base.", "keys": ["Activated charcoal \u2014 draws out impurities and excess sebum", "Finely milled rice \u2014 physical surface polish", "Niacinamide \u2014 skin tone evening and pore refining"], "ingr": "", "img": "images/ulu-body-scrub-but-better.jpg", "variants": [{"size": "250g", "price": 35.0}], "from_price": 35.0, "badge": ""}, {"slug": "alma-marine-botanical-lotion", "brand_name": "ALMA", "product_line": "Marine Botanical Lotion", "cat": "Lotion", "size": "200ml / 500ml", "short": "ALMA Marine Botanical Lotion focuses to help accelerate skin regeneration and improve skin elasticity, with more than 15\u2026", "desc": "A high-active body lotion built on marine ingredients and ceramide science. Seven distinct ceramide types work alongside marine-derived collagen and Sea Kelp to rebuild the skin barrier and improve elasticity over time. White Truffle extract targets visible signs of ageing at the surface. More than 15% combined actives \u2014 the formulation is the point, not the packaging.", "aroma": "Bergamot \u00b7 Sage \u00b7 Rosemary \u00b7 Geranium", "aroma_notes": "Bergamot and clary sage with eucalyptus. Finishes on soft geranium floral.", "keys": ["Seven ceramide types \u2014 comprehensive skin barrier regeneration", "Marine-derived collagen \u2014 elasticity and firmness improvement", "White Truffle extract \u2014 reduction in fine lines and improved skin contour"], "ingr": "", "img": "images/alma-marine-botanical-lotion.jpg", "variants": [{"size": "200ml", "price": 28.0}, {"size": "500ml", "price": 57.0}], "from_price": 28.0, "badge": "Best Seller"}, {"slug": "legna-marine-botanical-lotion", "brand_name": "LEGNA", "product_line": "Marine Botanical Lotion", "cat": "Lotion", "size": "200ml / 500ml", "short": "LEGNA Marine Botanical Lotion focuses to help accelerate skin regeneration and improve skin elasticity, with more than 1\u2026", "desc": "The same marine lotion formula as ALMA \u2014 seven ceramides, marine collagen, Sea Kelp and White Truffle \u2014 in a deeper, woodier scent profile. Identical active content and efficacy. Choose based on which scent you prefer morning or evening. The cedarwood and geranium pairing makes LEGNA the more grounding of the two.", "aroma": "Cedarwood \u00b7 Geranium \u00b7 Mandarin", "aroma_notes": "Warm cedarwood and clove. Floral geranium and soft mandarin peel on finish.", "keys": ["Seven ceramide types \u2014 barrier repair and regeneration", "Marine-derived collagen \u2014 improved elasticity with regular use", "White Truffle extract \u2014 visible anti-ageing at the skin surface"], "ingr": "", "img": "images/legna-marine-botanical-lotion.jpg", "variants": [{"size": "200ml", "price": 28.0}, {"size": "500ml", "price": 57.0}], "from_price": 28.0, "badge": ""}, {"slug": "bond-building-shampoo", "brand_name": "Bond Building", "product_line": "Shampoo", "cat": "Haircare", "size": "200ml / 500ml", "short": "The Bond Building Shampoo is a targeted solution designed to strengthen hair strands, reduce breakage, and promote healt\u2026", "desc": "A shampoo designed to address hair breakage structurally. Biotinoyl Tripeptide-1 and hydrolyzed vegetable protein penetrate into the hair shaft to rebuild and reinforce bonds from within. Panax Ginseng nourishes follicles. Sea Kelp adds mineral support. Effective for chemically treated, heat-damaged, or hair that breaks or sheds more than it should.", "aroma": "Sage \u00b7 Chamomile \u00b7 Amber \u00b7 Sandalwood", "aroma_notes": "Herbaceous sage and sweet chamomile. Musky amber and sandalwood base.", "keys": ["Biotinoyl Tripeptide-1 \u2014 bond repair at the structural level", "Hydrolyzed Vegetable Protein \u2014 internal shaft reinforcement", "Panax Ginseng \u2014 follicle nourishment and root strengthening"], "ingr": "", "img": "images/bond-building-shampoo.jpg", "variants": [{"size": "200ml", "price": 26.0}, {"size": "500ml", "price": 49.0}], "from_price": 26.0, "badge": "Best Seller"}, {"slug": "scalp-balancing-shampoo", "brand_name": "Scalp Balancing", "product_line": "Shampoo", "cat": "Haircare", "size": "200ml / 500ml", "short": "The Scalp Balancing Shampoo is specially formulated to address dandruff, excess sebum, and overall scalp health. Using e\u2026", "desc": "A scalp-first shampoo using encapsulated delivery technology to carry actives directly where they are needed. Aloe Vera and Tea Tree Oil calm irritation at the scalp surface. Kelp, Celery Seed and Pumpkin Seed extracts regulate sebum production over time. Piroctone Olamine addresses dandruff and flaking. Works on oily, sensitive, or chronically irritated scalps.", "aroma": "Sage \u00b7 Chamomile \u00b7 Amber \u00b7 Sandalwood", "aroma_notes": "Sage and chamomile opening. Warm amber and sandalwood underneath.", "keys": ["Encapsulated actives \u2014 targeted delivery into the scalp", "Tea Tree Oil + Aloe Vera \u2014 calms inflammation and surface irritation", "Kelp + Pumpkin Seed \u2014 sebum regulation and scalp strengthening"], "ingr": "", "img": "images/scalp-balancing-shampoo.jpg", "variants": [{"size": "200ml", "price": 26.0}, {"size": "500ml", "price": 49.0}], "from_price": 26.0, "badge": ""}, {"slug": "intensive-care-and-repair-conditioner", "brand_name": "Intensive Care", "product_line": "+ Repair Conditioner", "cat": "Haircare", "size": "200ml / 500ml", "short": "Creme and Tonic Intensive Care+Repair Conditioner is specially formulated to repair and strengthen damaged, dry, and fra\u2026", "desc": "A heavy-duty conditioner for hair that needs more than surface conditioning. Hydrolyzed vegetable protein rebuilds the hair structure from the inside out. Shea Butter and Sea Kelp restore moisture and mineral content. Ceramide 2 seals the cuticle and reduces future breakage. Biotinoyl Tripeptide-1 reinforces strand integrity. Effective for bleached, coloured, heat-damaged or chronically dry hair.", "aroma": "Sage \u00b7 Chamomile \u00b7 Amber \u00b7 Sandalwood", "aroma_notes": "Sage and chamomile on open. Soft amber and sandalwood finish.", "keys": ["Hydrolyzed Vegetable Protein \u2014 structural repair inside the hair shaft", "Ceramide 2 \u2014 cuticle sealing and breakage resistance", "Shea Butter + Sea Kelp \u2014 moisture and mineral restoration"], "ingr": "", "img": "images/intensive-care-and-repair-conditioner.jpg", "variants": [{"size": "200ml", "price": 30.0}, {"size": "500ml", "price": 54.0}], "from_price": 30.0, "badge": "New"}, {"slug": "scalp-serum-spray", "brand_name": "Scalp Serum", "product_line": "Treatment Spray", "cat": "Haircare", "size": "100ml", "short": "The Scalp Serum Spray is a refreshing daily treatment designed to nourish your roots and revive your scalp. Lightweight \u2026", "desc": "A lightweight daily scalp treatment that absorbs within seconds. Niacinamide and Zinc Gluconate regulate sebum and support a balanced scalp environment. Panthenol and Vitamin E (Tocopheryl Acetate) strengthen and protect hair follicles. Sea Kelp provides mineral support. Apply to a clean scalp, massage gently, and style as normal. No rinse required.", "aroma": "Peppermint \u00b7 Sage \u00b7 Rosemary \u00b7 Lavender", "aroma_notes": "Peppermint and clary sage. Rosemary and lavender on dry-down.", "keys": ["Niacinamide \u2014 sebum regulation and follicle support", "Zinc Gluconate \u2014 balances scalp oil production", "Panthenol + Vitamin E \u2014 follicle strengthening and protection"], "ingr": "", "img": "images/scalp-serum-spray.jpg", "variants": [{"size": "100ml", "price": 19.0}], "from_price": 19.0, "badge": "New"}];
@@ -698,6 +719,132 @@ function closeOrder(){
   document.getElementById('orderModal').style.display = 'none';
   window.scrollTo({top:0, behavior:'smooth'});
 }
+
+// CONTENT PAGES
+const PAGES = {
+  about: `
+    <p class="pg-lbl">About</p>
+    <h1 class="pg-h">We just sell the products.<br>We don't pretend to make them.</h1>
+    <p class="pg-p">KOHA is a small operation based in Tallinn, Estonia. We buy Creme+Tonic products — formulated and manufactured in Indonesia by CV. Botanical Spring Global — and ship them to customers across Europe.</p>
+    <p class="pg-p">No exclusivity agreement, no official distribution deal. We just think these are genuinely good products that aren't easy to get in Europe, so we make them accessible.</p>
+    <p class="pg-p">The range is built on Giant Sea Kelp and pure botanical essential oils. Every formula is BPOM certified — Indonesia's national food and drug authority. No synthetic fragrance, no padding.</p>
+    <p class="pg-p">We ship from Tallinn. Orders go out within 1 business day. Delivery across the EU in 2–3 days.</p>
+    <p class="pg-p" style="font-style:italic;opacity:.5">For wholesale or partnership enquiries: hello@kohacare.com</p>
+  `,
+
+  ingredients: `
+    <p class="pg-lbl">Ingredients</p>
+    <h1 class="pg-h">What's in the formulas.</h1>
+    <p class="pg-p">Every product in the range is built on a small set of actives that earn their place. No fillers, no synthetic fragrance. Here's what you'll find across the range and what each one does.</p>
+    <div class="pg-ing-grid">
+      <div class="pg-ing">
+        <div class="pg-ing-n">Giant Sea Kelp</div>
+        <div class="pg-ing-d">Brown algae extract rich in iodine, minerals and bioactive compounds. Stimulates the skin's own collagen and elastin production. The foundation ingredient across every product in the range.</div>
+      </div>
+      <div class="pg-ing">
+        <div class="pg-ing-n">Aloe Vera</div>
+        <div class="pg-ing-d">Deep hydration and skin barrier support. Seals in moisture, calms irritation, and supports skin cell regeneration. Present across the body wash, scrub and lotion range.</div>
+      </div>
+      <div class="pg-ing">
+        <div class="pg-ing-n">Pure Essential Oils</div>
+        <div class="pg-ing-d">Every product is scented with pure botanical oils — bergamot, cedarwood, patchouli, eucalyptus, peppermint, geranium, sage and others. No synthetic fragrance anywhere in the range.</div>
+      </div>
+      <div class="pg-ing">
+        <div class="pg-ing-n">AHA Complex</div>
+        <div class="pg-ing-d">Fruit-derived alpha hydroxy acids — citric, lactic, glycolic, malic — alongside salicylic acid. Gently resurfaces skin and improves texture over time. Used in the AHA body washes and scrubs.</div>
+      </div>
+      <div class="pg-ing">
+        <div class="pg-ing-n">Seven Ceramide Types</div>
+        <div class="pg-ing-d">Found in the Marine Botanical Lotions. Seven distinct ceramide types work together to rebuild the skin barrier, improve elasticity and support long-term regeneration.</div>
+      </div>
+      <div class="pg-ing">
+        <div class="pg-ing-n">Marine-Derived Collagen</div>
+        <div class="pg-ing-d">Used in the lotions alongside ceramides. Supports skin firmness and elasticity. More bioavailable than bovine collagen when applied topically.</div>
+      </div>
+      <div class="pg-ing">
+        <div class="pg-ing-n">White Truffle Extract</div>
+        <div class="pg-ing-d">In the Marine Botanical Lotions. Addresses visible signs of ageing at the skin surface — fine lines, loss of contour. One of the more expensive actives in the range.</div>
+      </div>
+      <div class="pg-ing">
+        <div class="pg-ing-n">Activated Charcoal</div>
+        <div class="pg-ing-d">Used in the ULU scrub. Draws out surface impurities and excess sebum. Paired with finely milled rice for physical exfoliation and niacinamide for skin tone.</div>
+      </div>
+      <div class="pg-ing">
+        <div class="pg-ing-n">Biotinoyl Tripeptide-1</div>
+        <div class="pg-ing-d">Found in the Bond Building Shampoo and Conditioner. Repairs hair bonds at the structural level. Effective for chemically treated, heat-damaged or thinning hair.</div>
+      </div>
+      <div class="pg-ing">
+        <div class="pg-ing-n">Shea Butter</div>
+        <div class="pg-ing-d">Used in the body scrubs and conditioner. Seals in moisture after exfoliation or cleansing. Leaves skin soft without heaviness.</div>
+      </div>
+    </div>
+    <p class="pg-p" style="opacity:.5;font-size:13px">Full ingredient lists (INCI) are listed on each product page. All products are BPOM certified — Indonesia's national food and drug authority.</p>
+  `,
+
+  shipping: `
+    <p class="pg-lbl">Shipping</p>
+    <h1 class="pg-h">Shipped from Tallinn.<br>Across the EU in 2–3 days.</h1>
+    <h2 class="pg-h2">Delivery</h2>
+    <p class="pg-p">All orders are packed and shipped from Tallinn, Estonia within 1 business day. Standard EU delivery takes 2–3 business days depending on destination.</p>
+    <div class="pg-row"><div class="pg-dot"></div><div class="pg-li">Estonia, Latvia, Lithuania — 1–2 business days</div></div>
+    <div class="pg-row"><div class="pg-dot"></div><div class="pg-li">Finland, Sweden, Germany, Netherlands — 2–3 business days</div></div>
+    <div class="pg-row"><div class="pg-dot"></div><div class="pg-li">Rest of EU — 3–5 business days</div></div>
+    <h2 class="pg-h2">Shipping costs</h2>
+    <p class="pg-p">Free shipping on all orders over €50. Orders below €50 ship at a flat rate of €4.90.</p>
+    <h2 class="pg-h2">Tracking</h2>
+    <p class="pg-p">All orders are shipped with tracking. You'll receive a tracking link by email once your order is dispatched.</p>
+    <h2 class="pg-h2">Outside the EU</h2>
+    <p class="pg-p">We currently ship within the EU only. For enquiries about shipping to other countries, contact hello@kohacare.com.</p>
+  `,
+
+  returns: `
+    <p class="pg-lbl">Returns</p>
+    <h1 class="pg-h">14-day right of withdrawal.<br>Sealed items only.</h1>
+    <p class="pg-p">Under EU distance selling regulations (Directive 2011/83/EU), you have the right to withdraw from your purchase within 14 days of receiving your order, without giving a reason.</p>
+    <h2 class="pg-h2">Conditions</h2>
+    <div class="pg-row"><div class="pg-dot"></div><div class="pg-li">Items must be returned in their original condition, with the hygiene seal intact and unopened.</div></div>
+    <div class="pg-row"><div class="pg-dot"></div><div class="pg-li">Cosmetics and personal care products that have been opened or used cannot be returned for hygiene reasons — this is a standard EU exemption under consumer law.</div></div>
+    <div class="pg-row"><div class="pg-dot"></div><div class="pg-li">Products must be returned in their original packaging.</div></div>
+    <h2 class="pg-h2">How to return</h2>
+    <p class="pg-p">Email hello@kohacare.com with your order number and reason for return. We'll provide the return address and instructions. Return shipping costs are covered by the customer unless the item arrived damaged or incorrect.</p>
+    <h2 class="pg-h2">Refunds</h2>
+    <p class="pg-p">Refunds are processed within 5 business days of receiving the returned item, back to the original payment method.</p>
+  `,
+
+  faq: `
+    <p class="pg-lbl">FAQ</p>
+    <h1 class="pg-h">Common questions.</h1>
+    <h2 class="pg-h2">Are these products authentic?</h2>
+    <p class="pg-p">Yes. We source directly from Creme+Tonic (CV. Botanical Spring Global, Indonesia) and sell them as an independent retailer. All products are original, BPOM certified, and come in their original packaging.</p>
+    <h2 class="pg-h2">Why is KOHA not the official Creme+Tonic distributor?</h2>
+    <p class="pg-p">We operate as an independent retailer — we buy and resell, without an exclusive distribution agreement. The products are the same. We just make them accessible in Europe.</p>
+    <h2 class="pg-h2">Are the products suitable for sensitive skin?</h2>
+    <p class="pg-p">Most products in the range are suitable for sensitive skin. The AHA body washes and ULU charcoal scrub are more active and should be patch-tested first. All ingredient lists are on each product page.</p>
+    <h2 class="pg-h2">What does BPOM certified mean?</h2>
+    <p class="pg-p">BPOM is Indonesia's national food and drug authority — equivalent to the EU's EFSA or the US FDA. BPOM certification means the product has passed safety and formulation testing under Indonesian regulatory standards.</p>
+    <h2 class="pg-h2">Do you ship outside the EU?</h2>
+    <p class="pg-p">Not currently. We ship within the EU only. Contact hello@kohacare.com if you're outside the EU and interested.</p>
+    <h2 class="pg-h2">How long does shipping take?</h2>
+    <p class="pg-p">Orders are shipped from Tallinn within 1 business day. EU delivery takes 2–3 business days for most destinations. Free shipping on orders over €50.</p>
+    <h2 class="pg-h2">Can I return a product I've opened?</h2>
+    <p class="pg-p">No — cosmetics with a broken hygiene seal cannot be returned. Sealed, unopened items can be returned within 14 days under EU right of withdrawal. See our Returns page for full details.</p>
+    <h2 class="pg-h2">Where can I follow KOHA?</h2>
+    <p class="pg-p">We're setting up — Instagram coming soon. Sign up to the newsletter for launch updates.</p>
+  `
+};
+
+function openPage(id){
+  document.getElementById('pageContent').innerHTML = PAGES[id] || '';
+  document.getElementById('pageBg').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+}
+function closePage(){
+  document.getElementById('pageBg').style.display = 'none';
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') closePage();
+});
 
 </script>
 </body>
